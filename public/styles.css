@@ -1,0 +1,164 @@
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:#f4f6f9;
+}
+
+.top-nav{
+    background: linear-gradient(135deg, #4e73df, #224abe);
+    padding: 0 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    position: sticky;
+    top:0;
+    z-index:1000;
+}
+
+.top-nav ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0;
+    padding:0;
+}
+
+.top-nav li{
+    margin: 0 20px;
+}
+
+.top-nav a{
+    display:block;
+    padding:18px 22px;
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:.5px;
+    position:relative;
+    transition: all .3s ease;
+}
+
+/* Hover underline animation */
+.top-nav a::after{
+    content:"";
+    position:absolute;
+    bottom:10px;
+    left:50%;
+    width:0%;
+    height:2px;
+    background:white;
+    transition:.3s ease;
+    transform:translateX(-50%);
+}
+
+.top-nav a:hover::after{
+    width:70%;
+}
+
+.top-nav a:hover{
+    transform:translateY(-2px);
+    opacity:.95;
+}
+
+/* Active link style */
+.top-nav a.active{
+    background: rgba(255,255,255,0.15);
+    border-radius:6px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .top-nav ul{
+        flex-direction:column;
+    }
+
+    .top-nav li{
+        width:100%;
+        text-align:center;
+        margin:0;
+    }
+
+    .top-nav a{
+        padding:14px;
+        border-bottom:1px solid rgba(255,255,255,0.2);
+    }
+}
+
+
+/* Page layout */
+.page-container{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+}
+
+.card{
+    background:white;
+    padding:30px 35px;
+    width:420px;
+    border-radius:10px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.card h2{
+    margin-bottom:20px;
+    color:#333;
+    text-align:center;
+}
+
+/* Form */
+.task-form .form-group{
+    margin-bottom:18px;
+}
+
+.task-form label{
+    font-size:14px;
+    font-weight:600;
+    display:block;
+    margin-bottom:6px;
+    color:#555;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    font-size:14px;
+    outline:none;
+    transition:.2s;
+}
+
+.task-form input:focus,
+.task-form textarea:focus,
+.task-form select:focus{
+    border-color:#4e73df;
+    box-shadow:0 0 0 2px rgba(78,115,223,0.15);
+}
+
+/* Row */
+.form-row{
+    display:flex;
+    gap:15px;
+}
+
+/* Button */
+.btn-primary{
+    width:100%;
+    padding:12px;
+    background:linear-gradient(135deg, #4e73df, #224abe);
+    border:none;
+    color:white;
+    font-weight:600;
+    font-size:15px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-primary:hover{
+    transform:translateY(-1px);
+    box-shadow:0 6px 18px rgba(78,115,223,0.35);
+}
