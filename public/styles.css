@@ -162,3 +162,114 @@ body{
     transform:translateY(-1px);
     box-shadow:0 6px 18px rgba(78,115,223,0.35);
 }
+
+
+.list-page{
+    margin-top:30px;
+}
+
+.table-card{
+    width:90%;
+    background:white;
+    padding:25px 30px;
+    border-radius:10px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.table-card h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#4e73df;
+    color:white;
+}
+
+th, td{
+    padding:12px 14px;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+}
+
+tr:hover{
+    background:#f9fbff;
+    color: #000;
+}
+
+/* Center all table content */
+table th,
+table td{
+    text-align:center;
+    vertical-align:middle;
+}
+
+/* Keep description readable */
+table td:nth-child(2){
+    text-align:left;
+}
+
+/* Center action buttons properly */
+.actions{
+    justify-content:center;
+}
+
+
+/* Badges */
+.badge{
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.badge.low{ background:#e2f0ff; color:#2b6cb0; }
+.badge.medium{ background:#fff4e5; color:#b7791f; }
+.badge.high{ background:#ffe5e5; color:#c53030; }
+
+/* Buttons */
+.actions{
+    display:flex;
+    gap:10px;
+}
+
+.btn{
+    padding:6px 12px;
+    border-radius:5px;
+    font-size:13px;
+    text-decoration:none;
+    color:white;
+}
+
+.btn.edit{ background:#36b9cc; }
+.btn.delete{ background:#e74a3b; }
+
+.btn:hover{
+    opacity:.85;
+}
+
+/* Alerts */
+.alert{
+    padding:10px 15px;
+    border-radius:6px;
+    margin-bottom:15px;
+    font-size:14px;
+}
+
+.alert.success{
+    background:#e6ffed;
+    color:#2f855a;
+}
+
+/* Empty text */
+.empty{
+    text-align:center;
+    padding:20px;
+    color:#999;
+}

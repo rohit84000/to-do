@@ -3,12 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>List Task</title>
-        <link rel="stylesheet" href="/styles.css">
-
+    <title>Task List</title>
+    <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <%- include('navbar') %>
-    <h2>List Task Page</h2>
+
+<%- include('navbar') %>
+
+<div class="page-container list-page">
+    <div class="table-card">
+
+        <h2>All Tasks</h2>
+
+
+        <% if(tasks.length === 0){ %>
+            <p class="empty">No tasks found. Add one!</p>
+        <% } %>
+
+        <form action="/delete-selected-tasks" method="post">
+            <button class="btn delete" style="margin-bottom: 15px;">Delete Multiple Tasks</button>
+        
+
+        <table>
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% tasks.forEach(task => { %>
+                    <tr>
+                        <td><input type="checkbox" name="selectedTasks" value="<%= task._id %>"></td>
+                        <td><%= task.title %></td>
+                        <td><%= task.description %></td>
+                        <td>
+                            <%= task.due_date 
+                                ? new Date(task.due_date).toLocaleDateString() 
+                                : '-' %>
+                        </td>
+                        <td>
+                            <span class="badge <%= task.priority.toLowerCase() %>">
+                                <%= task.priority %>
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <a href="/update-task/<%= task._id %>" class="btn edit">Edit</a>
+                            <a href="/delete-task/<%= task._id %>" class="btn delete">Delete</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        </form>
+
+        <div style="margin-top:20px; text-align: center;">
+            <% for(let i = 1; i <= totalPages; i++) { %>
+                <a href="/list-task/?page=<%= i %>"
+                style="padding:6px 10px;
+                        border:1px solid gray;
+                        margin:3px;
+                        text-decoration:none;
+                        
+                        background:<%= currentPage === i ? '#333' : '#fff' %>;
+                        color:<%= currentPage === i ? '#fff' : '#000' %>;">
+                    <%= i %>
+                </a>
+            <% } %>
+        </div>
+
+    </div>
+</div>
+
 </body>
 </html>
