@@ -20,9 +20,14 @@
             <p class="empty">No tasks found. Add one!</p>
         <% } %>
 
+        <form action="/delete-selected-tasks" method="post">
+            <button class="btn delete" style="margin-bottom: 15px;">Delete Multiple Tasks</button>
+        
+
         <table>
             <thead>
                 <tr>
+                    <th></th>
                     <th>Title</th>
                     <th>Description</th>
                     <th>Due Date</th>
@@ -33,6 +38,7 @@
             <tbody>
                 <% tasks.forEach(task => { %>
                     <tr>
+                        <td><input type="checkbox" name="selectedTasks" value="<%= task._id %>"></td>
                         <td><%= task.title %></td>
                         <td><%= task.description %></td>
                         <td>
@@ -53,6 +59,23 @@
                 <% }) %>
             </tbody>
         </table>
+
+        </form>
+
+        <div style="margin-top:20px; text-align: center;">
+            <% for(let i = 1; i <= totalPages; i++) { %>
+                <a href="/list-task/?page=<%= i %>"
+                style="padding:6px 10px;
+                        border:1px solid gray;
+                        margin:3px;
+                        text-decoration:none;
+                        
+                        background:<%= currentPage === i ? '#333' : '#fff' %>;
+                        color:<%= currentPage === i ? '#fff' : '#000' %>;">
+                    <%= i %>
+                </a>
+            <% } %>
+        </div>
 
     </div>
 </div>
